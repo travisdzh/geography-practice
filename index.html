@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geography Practice | Population Studies</title>
+  <style>
+    :root { --ink:#172033; --muted:#63708a; --paper:#fff; --bg:#eef3f8; --blue:#2867d8; --blue-dark:#174aab; --green:#147a52; --green-bg:#eaf8f0; --red:#b33b48; --red-bg:#fff0f1; --line:#dbe3ef; --shadow:0 18px 45px rgba(34,58,94,.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); background:linear-gradient(135deg,#eaf2ff 0%,var(--bg) 42%,#f7f8fb 100%); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .shell { width:min(900px,calc(100% - 32px)); margin:0 auto; padding:42px 0 56px; }
+    header { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:24px; }
+    .eyebrow { margin:0 0 8px; color:var(--blue); font-size:.78rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(2rem,5vw,3.5rem); letter-spacing:-.055em; line-height:1; }
+    .intro { max-width:480px; margin:12px 0 0; color:var(--muted); font-size:1rem; line-height:1.55; }
+    .score-pill { flex:none; padding:12px 16px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.7); color:var(--muted); font-size:.9rem; font-weight:700; }
+    .score-pill strong { color:var(--ink); font-size:1.05rem; }
+    .card { overflow:hidden; border:1px solid rgba(219,227,239,.9); border-radius:24px; background:var(--paper); box-shadow:var(--shadow); }
+    .topbar { padding:20px 28px 0; }
+    .topic-picker { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; color:var(--muted); font-size:.83rem; font-weight:800; }
+    .topic-picker select { max-width:72%; padding:9px 30px 9px 11px; border:1px solid var(--line); border-radius:9px; color:var(--ink); background:#f8fbff; font:inherit; font-weight:700; }
+    .topline { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; color:var(--muted); font-size:.9rem; font-weight:700; }
+    .progress { height:9px; overflow:hidden; border-radius:99px; background:#e7edf6; }
+    .progress span { display:block; height:100%; width:10%; border-radius:inherit; background:linear-gradient(90deg,var(--blue),#65a0ff); transition:width .3s ease; }
+    .content { padding:30px 28px 32px; }
+    .tag { display:inline-block; padding:6px 10px; border-radius:8px; background:#edf3ff; color:var(--blue-dark); font-size:.75rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+    h2 { margin:18px 0 24px; font-size:clamp(1.35rem,3vw,2rem); line-height:1.3; letter-spacing:-.025em; }
+    .choices { display:grid; gap:12px; }
+    .choice { position:relative; display:flex; align-items:flex-start; gap:12px; padding:16px; border:1.5px solid var(--line); border-radius:14px; cursor:pointer; transition:.18s ease; }
+    .choice:hover { border-color:#9ab7ed; background:#f8fbff; }
+    .choice input { margin-top:3px; accent-color:var(--blue); }
+    .choice.selected { border-color:var(--blue); background:#f1f6ff; }
+    .choice.disabled { cursor:default; }
+    .answer-input { width:100%; padding:16px; border:1.5px solid var(--line); border-radius:14px; color:var(--ink); font:inherit; font-size:1rem; outline:none; }
+    .answer-input:focus { border-color:var(--blue); box-shadow:0 0 0 4px rgba(40,103,216,.12); }
+    .actions { display:flex; justify-content:flex-end; gap:12px; margin-top:26px; }
+    button { border:0; border-radius:12px; padding:13px 19px; color:white; background:var(--blue); cursor:pointer; font:inherit; font-weight:800; transition:.18s ease; }
+    button:hover { background:var(--blue-dark); transform:translateY(-1px); }
+    button:disabled { cursor:not-allowed; opacity:.5; transform:none; }
+    button.secondary { color:var(--blue-dark); background:#eaf1ff; }
+    button.secondary:hover { background:#dce8ff; }
+    .feedback { display:none; margin-top:22px; padding:17px 18px; border-radius:14px; line-height:1.5; }
+    .feedback.show { display:block; }
+    .feedback.correct { color:var(--green); background:var(--green-bg); }
+    .feedback.wrong { color:var(--red); background:var(--red-bg); }
+    .feedback strong { display:block; margin-bottom:4px; }
+    .finish { padding:46px 28px 52px; text-align:center; }
+    .finish .icon { display:grid; place-items:center; width:72px; height:72px; margin:0 auto 20px; border-radius:50%; background:#eaf1ff; color:var(--blue); font-size:2rem; }
+    .finish h2 { margin:0 0 10px; }
+    .finish p { margin:0 auto 24px; max-width:500px; color:var(--muted); line-height:1.6; }
+    .hidden { display:none !important; }
+    footer { margin-top:18px; color:var(--muted); font-size:.8rem; text-align:center; }
+    @media (max-width:620px) { .shell { width:min(100% - 20px,900px); padding-top:24px; } header { align-items:flex-start; flex-direction:column; gap:16px; } .score-pill { align-self:flex-start; } .content,.finish { padding-left:20px; padding-right:20px; } .topbar { padding-left:20px; padding-right:20px; } .actions { justify-content:stretch; } button { flex:1; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">Geography Revision</p>
+        <h1>Geography practice</h1>
+        <p class="intro">Choose a topic or a mixed set. Every answer receives immediate marking and an explanation drawn from your geography notes.</p>
+      </div>
+      <div class="score-pill">Score: <strong id="score">0 / 0</strong></div>
+    </header>
+
+    <section class="card" aria-live="polite">
+      <div id="quiz-view">
+        <div class="topbar">
+          <label class="topic-picker" for="topic-select">Practice topic
+            <select id="topic-select">
+              <option value="Mixed">Mixed question set</option>
+              <option value="Population Studies">Population Studies</option>
+              <option value="Ageing Population">Ageing Population</option>
+              <option value="Sustainable Cities">Sustainable Cities &amp; Urban–Rural Areas</option>
+              <option value="Everyday Geography">Everyday Geography &amp; Nature</option>
+              <option value="Housing">Housing</option>
+              <option value="Transport">Transport</option>
+            </select>
+          </label>
+          <div class="topline"><span id="progress-label">Question 1 of 10</span><span id="percent">10%</span></div>
+          <div class="progress" aria-label="Quiz progress"><span id="progress-bar"></span></div>
+        </div>
+        <div class="content">
+          <span class="tag" id="question-type">Multiple choice</span>
+          <h2 id="question-text"></h2>
+          <div id="answer-area"></div>
+          <div id="feedback" class="feedback" role="status"></div>
+          <div class="actions">
+            <button id="submit-btn">Check answer</button>
+            <button id="next-btn" class="secondary hidden">Next question</button>
+          </div>
+        </div>
+      </div>
+      <div id="finish-view" class="finish hidden">
+        <div class="icon">✓</div>
+        <h2>Set complete!</h2>
+        <p id="final-message"></p>
+        <button id="new-set-btn">Generate new set</button>
+      </div>
+    </section>
+    <footer>Questions are based on the attached Population Studies notes.</footer>
+  </main>
+
+  <script>
+    const questionBank = [
+      { type:'mcq', prompt:'What is the natural increase of a population?', options:['The difference between immigration and emigration','The difference between the birth rate and death rate','The total number of people per unit area','The average number of children born to a woman'], answer:1, explanation:'Natural increase is the difference between the birth rate and death rate in a year.' },
+      { type:'mcq', prompt:'Which equation best describes population growth?', options:['Birth rate + death rate','Natural increase − net migration','Natural increase + net migration','Immigration − birth rate'], answer:2, explanation:'Population growth equals natural increase plus net migration.' },
+      { type:'truefalse', prompt:'Population density describes how people are spread out over an area of land.', answer:false, explanation:'That is population distribution. Population density is the total number of people per unit area of land.' },
+      { type:'short', prompt:'What is the term for the average number of children that would be born to a woman over her lifetime?', answers:['total fertility rate','tfr'], displayAnswer:'Total fertility rate (TFR)', explanation:'The total fertility rate is the average number of children that would be born to a woman over her lifetime.' },
+      { type:'mcq', prompt:'Which is a pull factor that can attract migrants to a city?', options:['Few jobs','Threat of civil war','Better pay','Poor quality of life'], answer:2, explanation:'Better pay is an economic pull factor. Few jobs, conflict, and poor quality of life are push factors.' },
+      { type:'mcq', prompt:'Which combination is most associated with an ageing population?', options:['Longer life expectancy and lower birth rates','Higher birth rates and high infant mortality','Negative life expectancy and high migration','More children and shorter life expectancy'], answer:0, explanation:'An ageing population occurs when longer life expectancy combines with lower birth rates.' },
+      { type:'truefalse', prompt:'A high death rate may be caused by poor hygiene, limited healthcare, diseases, wars, or natural disasters.', answer:true, explanation:'The notes identify poor standards of living, diseases and epidemics, wars/conflicts, and natural disasters as factors that can increase death rates.' },
+      { type:'short', prompt:'What is the movement of people from rural areas to cities in search of employment and better opportunities called?', answers:['rural-urban migration','rural urban migration','rural to urban migration'], displayAnswer:'Rural-urban migration', explanation:'Rural-urban migration is an internal flow in which people move from rural areas to cities for employment, education, and better opportunities.' },
+      { type:'mcq', prompt:'What is underpopulation?', options:['A population too large for its environment and resources','A population too small to fully use its environment and resources','A population with a rising median age','A population with a high natural increase'], answer:1, explanation:'Underpopulation occurs when a population is too small and does not fully utilise the environment and its resources.' },
+      { type:'mcq', prompt:'Which is an example of a factor that can increase birth rates?', options:['High costs of living','Preference for smaller families','Need for farm labour','Later marriages'], answer:2, explanation:'In rural farming communities, families may have more children to help with farm tasks. The other options are factors associated with decreasing birth rates.' },
+      { type:'mcq', prompt:'What does net migration measure?', options:['Births minus deaths','Immigration minus emigration','People per unit area','Children minus adults'], answer:1, explanation:'Net migration is the difference between immigration and emigration.' },
+      { type:'truefalse', prompt:'Quality of life and standard of living mean exactly the same thing.', answer:false, explanation:'Standard of living focuses on material goods and services, while quality of life also includes non-material aspects such as happiness, freedom, safety, and personal values.' },
+      { type:'short', prompt:'What is the ratio of economically non-active people to economically active people called?', answers:['dependency ratio'], displayAnswer:'Dependency ratio', explanation:'The dependency ratio compares economically non-active people (ages 0–14 and 65+) with economically active people (ages 15–64).' },
+      { type:'mcq', prompt:'Which is a social-cultural factor that may decrease birth rates?', options:['Preference for sons','Religious beliefs against contraception','Later and fewer marriages','Need for farm labour'], answer:2, explanation:'Later and fewer marriages can reduce birth rates. Preference for sons, some religious beliefs, and the need for farm labour may increase birth rates.' },
+      { type:'mcq', prompt:'Which statement about overpopulation matches the notes?', options:['It is when a population is too small to use resources','It is typically observed in developed countries with low natural increase','It is when a population is too large for its environment and resources','It always results from negative net migration'], answer:2, explanation:'Overpopulation means that a population is too large for its environment and resources to support, and is typically associated with high natural increase.' },
+      { type:'truefalse', prompt:'A safe environment and political stability can be pull factors for migration.', answer:true, explanation:'Safe environments and peace and stability are listed as environmental and political pull factors.' },
+      { type:'short', prompt:'What is the number of live births per 1,000 people per year called?', answers:['birth rate','birthrate'], displayAnswer:'Birth rate', explanation:'Birth rate is the number of live births per 1,000 people in the population per year.' },
+      { type:'mcq', prompt:'Which change is likely to reduce a city’s population growth?', options:['More people moving into the city','A birth rate higher than the death rate','More people moving out of the city','Improved access to employment'], answer:2, explanation:'People moving out of a city increase emigration and reduce net migration, lowering population growth.' }
+    ];
+
+    questionBank.forEach(q => q.topic = 'Population Studies');
+    questionBank.push(
+      {topic:'Ageing Population',type:'mcq',prompt:'Which combination is a main cause of an ageing population?',options:['Lower birth rate and longer life expectancy','Higher birth rate and shorter life expectancy','High infant mortality and emigration','More farm labour and early marriage'],answer:0,explanation:'Ageing populations mainly result from lower birth rates and longer life expectancy.'},
+      {topic:'Ageing Population',type:'mcq',prompt:'Which is an economic impact of an ageing population?',options:['A larger pool of young workers','A shortage of labour','Lower healthcare spending','Cheaper labour for investors'],answer:1,explanation:'A high proportion of elderly people can create a labour shortage and raise labour costs.'},
+      {topic:'Ageing Population',type:'truefalse',prompt:'An ageing population can lead governments to spend more on social and healthcare services.',answer:true,explanation:'Senior citizens are more prone to health issues, so government spending on social and healthcare services may rise.'},
+      {topic:'Ageing Population',type:'mcq',prompt:'Why might an ageing workforce make a city less attractive to some investors?',options:['It has too many schools','It may be perceived as less active and innovative','It has too much cheap labour','It eliminates healthcare needs'],answer:1,explanation:'The notes explain that an ageing workforce may be perceived as less active and innovative than a vibrant young workforce.'},
+      {topic:'Ageing Population',type:'mcq',prompt:'How can raising the retirement age help manage an ageing population?',options:['It reduces access to jobs','It keeps more economically active adults in the workforce','It lowers life expectancy','It stops all migration'],answer:1,explanation:'Raising the retirement age helps maintain a larger pool of economically active adults for longer.'},
+      {topic:'Ageing Population',type:'mcq',prompt:'Which is a pro-natal strategy?',options:['Cash incentives and parental leave for young families','Closing hospitals','Reducing public transport','Limiting all housing'],answer:0,explanation:'Pro-natal policies encourage people to have children through incentives, leave, and welfare benefits.'},
+      {topic:'Ageing Population',type:'truefalse',prompt:'Attracting migrants to labour-constrained sectors can help cities manage population ageing.',answer:true,explanation:'Cities with declining populations can attract migrants to join their labour force, particularly in sectors facing labour constraints.'},
+      {topic:'Ageing Population',type:'short',prompt:'What programmes aim to improve older people’s physical and mental health while keeping them socially engaged?',answers:['active ageing programmes','active aging programmes'],displayAnswer:'Active ageing programmes',explanation:'Active ageing programmes help seniors stay active, healthy, and socially engaged.'},
+      {topic:'Ageing Population',type:'mcq',prompt:'What social pressure can a growing elderly population place on working people?',options:['Pressure to pay higher taxes','Pressure to have fewer services','Pressure to stop working earlier','Pressure to move rural'],answer:0,explanation:'The working population may feel pressure from higher taxes used to support a growing elderly population.'},
+      {topic:'Ageing Population',type:'mcq',prompt:'Which infrastructure change can make a city more elderly-friendly?',options:['Removing lift access','Wheelchair-friendly upgrades and more hospitals','Closing active ageing centres','Reducing accessibility features'],answer:1,explanation:'Elderly-friendly infrastructure includes lift access, wheelchair-friendly upgrades, hospitals, and active ageing programmes.'},
+
+      {topic:'Sustainable Cities',type:'mcq',prompt:'A sustainable city balances which three priorities?',options:['Economic growth, social inclusion, and environmental protection','Tourism, farming, and mining','Roads, airports, and ports','Births, deaths, and migration'],answer:0,explanation:'Sustainable cities balance economic growth, social inclusion, and environmental protection.'},
+      {topic:'Sustainable Cities',type:'truefalse',prompt:'A sustainable city should meet current needs without placing unsustainable pressure on resources needed by future generations.',answer:true,explanation:'Sustainable cities support present development while safeguarding future generations’ ability to meet their own needs.'},
+      {topic:'Sustainable Cities',type:'mcq',prompt:'Which action safeguards the environment in a sustainable city?',options:['Increasing air pollution','Conserving natural resources through careful management','Removing reliable public transport','Building housing without planning'],answer:1,explanation:'Sustainable cities protect the environment and conserve resources through sustainable use and careful management.'},
+      {topic:'Sustainable Cities',type:'mcq',prompt:'Which is a typical characteristic of a city?',options:['Sparse population and mainly agriculture','High population density and many built-up areas','No infrastructure or buildings','Only one economic function'],answer:1,explanation:'Cities have large populations, high density, built-up infrastructure, and a wide range of functions.'},
+      {topic:'Sustainable Cities',type:'mcq',prompt:'How do urban and rural areas depend on one another?',options:['Cities supply food while rural areas provide hospitals','Rural areas supply food while cities provide services and money','They have no economic links','Rural areas only receive goods'],answer:1,explanation:'Cities provide services such as hospitals, governance, and education, while rural areas supply food in exchange for money.'},
+      {topic:'Sustainable Cities',type:'truefalse',prompt:'Rural-urban migration is one way urban and rural areas are interdependent.',answer:true,explanation:'People may move from rural areas to cities for employment and education opportunities.'},
+      {topic:'Sustainable Cities',type:'mcq',prompt:'Why is sustainable city management necessary?',options:['Cities use few resources','Cities have high resource consumption and can cause pollution','Cities do not compete for land or water','Cities have no impact on nature'],answer:1,explanation:'Cities consume many resources, create water and air pollution, and compete for critical resources such as land and water.'},
+      {topic:'Sustainable Cities',type:'mcq',prompt:'What helps an urban neighbourhood be economically and socially sustainable?',options:['A population large enough to support local businesses and efficient infrastructure','No interaction among residents','Only industrial land use','Eliminating public transport'],answer:0,explanation:'A sufficient population supports local businesses and cost-efficient transport and infrastructure.'},
+      {topic:'Sustainable Cities',type:'mcq',prompt:'Which neighbourhood feature supports environmental sustainability?',options:['Waste minimisation facilities such as recycling','More untreated waste','Removing all nature','Longer car journeys'],answer:0,explanation:'Recycling and sustainable urban building design support environmental sustainability.'},
+      {topic:'Sustainable Cities',type:'short',prompt:'What term describes a city that supports quality of life while protecting environmental, social, and economic interests for future generations?',answers:['sustainable city','sustainable cities'],displayAnswer:'Sustainable city',explanation:'A sustainable city supports a high quality of life while safeguarding interests needed for future generations to thrive.'},
+
+      {topic:'Everyday Geography',type:'mcq',prompt:'What is a sense of place?',options:['A personal attachment of meanings and memories to a location','A city population count','A type of transport network','A building material'],answer:0,explanation:'Sense of place reflects people’s relationship with surroundings through meanings, memories, and experiences.'},
+      {topic:'Everyday Geography',type:'truefalse',prompt:'Two people can have different senses of place in the same location.',answer:true,explanation:'Sense of place is highly personal and subjective, depending on needs, lifestyles, and experiences.'},
+      {topic:'Everyday Geography',type:'mcq',prompt:'Which can help people develop a sense of place?',options:['Repeated encounters along familiar daily paths','Never interacting with an area','Only reading a population table','Avoiding all landmarks'],answer:0,explanation:'Repeated encounters with objects and people along familiar paths help people attach meanings and memories to places.'},
+      {topic:'Everyday Geography',type:'mcq',prompt:'Why are landmarks important for sense of place?',options:['They are always invisible','They can be memorable and associated with experiences','They prevent all development','They only exist in rural areas'],answer:1,explanation:'Landmarks are highly visible and can hold positive or negative memories that develop sense of place.'},
+      {topic:'Everyday Geography',type:'short',prompt:'What term describes areas with similar physical or human characteristics?',answers:['regions','region'],displayAnswer:'Regions',explanation:'Regions are areas with similar physical or human characteristics.'},
+      {topic:'Everyday Geography',type:'mcq',prompt:'A cluster of heavy industries in Tuas is an example of which geographical idea?',options:['A spatial pattern','A birth rate','A transport mode','A dependency ratio'],answer:0,explanation:'Clusters are recognisable non-random arrangements, which are spatial patterns.'},
+      {topic:'Everyday Geography',type:'mcq',prompt:'Train and bus services located near each other illustrate what?',options:['Spatial association','Underpopulation','Natural increase','A rural function'],answer:0,explanation:'Spatial association is the tendency of services, events, or objects to be located near one another.'},
+      {topic:'Everyday Geography',type:'mcq',prompt:'What does spatial scale describe?',options:['The extent of an area where a process occurs','The cost of a house','The number of buses at a station','A person’s age'],answer:0,explanation:'Spatial scale is the extent of an area in which a phenomenon or process takes place.'},
+      {topic:'Everyday Geography',type:'truefalse',prompt:'People depend on nature areas for essentials, pollination, recreation, and well-being.',answer:true,explanation:'The notes identify air, water, pollination, recreation, and well-being as ways people depend on nature.'},
+      {topic:'Everyday Geography',type:'mcq',prompt:'Which human activity can improve biodiversity in nature areas?',options:['Reforestation','Damaging vegetation','Causing soil erosion','Disturbing wildlife'],answer:0,explanation:'Reforestation can provide more shelter and habitat for wildlife, enhancing biodiversity.'},
+
+      {topic:'Housing',type:'mcq',prompt:'What is housing?',options:['Structures developed to shelter people from the elements','Only transport infrastructure','A type of natural resource','A city classification'],answer:0,explanation:'Housing refers to structures or buildings developed to shelter people from the elements.'},
+      {topic:'Housing',type:'mcq',prompt:'Where is informal housing often located?',options:['Near unwanted land uses or industrial sites','Only in city parks','Always on the most expensive land','Only beside airports'],answer:0,explanation:'Informal housing may be near landfills, sewage treatment plants, or polluting industries, and near industrial sites to reduce travel costs.'},
+      {topic:'Housing',type:'truefalse',prompt:'Formal housing normally has legal rights to use land and access to basic services.',answer:true,explanation:'Formal housing is legally developed and generally has water, electricity, sanitation, and legal rights to use the land.'},
+      {topic:'Housing',type:'mcq',prompt:'Which is a characteristic of informal housing?',options:['High-quality concrete and legal land title','Self-built, often with poor materials and no legal land right','Always built by public developers','Guaranteed sanitation'],answer:1,explanation:'Informal housing is often self-built, unplanned, made from scavenged materials, and lacks legal land rights or services.'},
+      {topic:'Housing',type:'mcq',prompt:'Why can high city-centre land prices contribute to informal housing?',options:['They make formal homes unaffordable for some people','They eliminate all housing demand','They provide free utilities','They reduce city amenities'],answer:0,explanation:'High land prices can lead to high housing prices that some people cannot afford, encouraging informal housing.'},
+      {topic:'Housing',type:'mcq',prompt:'What is the main aim of government housing subsidies?',options:['To make homes more affordable and reduce shortages','To make land unavailable','To remove all developers','To increase untreated sewage'],answer:0,explanation:'Subsidies can lower building costs, encourage more construction, and support affordable housing.'},
+      {topic:'Housing',type:'truefalse',prompt:'Informal housing may lack safe water, electricity, sanitation, and durable building materials.',answer:true,explanation:'Informal settlements often lack basic services and may use poor materials that are vulnerable to collapse, floods, and fires.'},
+      {topic:'Housing',type:'mcq',prompt:'What does integrated land-use planning for housing aim to reduce?',options:['The need for long vehicle journeys and related emissions','All access to amenities','Housing for different groups','Coordination among stakeholders'],answer:0,explanation:'Integrated planning places homes with other city functions and services, reducing long travel distances and vehicular emissions.'},
+      {topic:'Housing',type:'mcq',prompt:'What do self-help schemes involve?',options:['Low-income households improving homes with materials or services support','Only private developers building luxury homes','Removing all resident participation','Banning basic services'],answer:0,explanation:'Self-help schemes involve households improving their own homes, while governments provide materials or basic services.'},
+      {topic:'Housing',type:'short',prompt:'What term describes housing built without permission on land, often in an unplanned way?',answers:['informal housing','informal settlement','informal settlements'],displayAnswer:'Informal housing',explanation:'Informal housing is self-built in an unplanned manner and often lacks legal rights to occupy the land.'},
+
+      {topic:'Transport',type:'mcq',prompt:'What is a transport node?',options:['A place where lines in a network cross or join','A type of housing','A birth-rate measurement','A pollution control law'],answer:0,explanation:'A transport node is where lines in a network cross or join, such as interchanges, junctions, or terminals.'},
+      {topic:'Transport',type:'mcq',prompt:'What does coverage measure for transport infrastructure?',options:['Its availability and reach','Only its ticket price','The colour of buses','The age of roads'],answer:0,explanation:'Coverage considers availability and reach, such as how far people are from the nearest transport node.'},
+      {topic:'Transport',type:'mcq',prompt:'Which measure asks how many passengers can be picked up at a station?',options:['Capacity','Frequency','Convenience','Environmental sustainability'],answer:0,explanation:'Capacity measures the number of people or amount of goods that can be moved.'},
+      {topic:'Transport',type:'truefalse',prompt:'Intermodal transport uses two or more transport modes in one journey.',answer:true,explanation:'Intermodal journeys use two or more modes, such as a bus, ferry, and train.'},
+      {topic:'Transport',type:'mcq',prompt:'What is a hub-and-spoke network?',options:['Every location connects through an intermediary hub','Every location is connected directly without interruption','A network with no nodes','A rural farming system'],answer:0,explanation:'A hub-and-spoke network connects locations through one intermediary location called a hub.'},
+      {topic:'Transport',type:'mcq',prompt:'How can transport development affect the physical environment?',options:['It can require clearing vegetation and modifying landforms','It never uses physical space','It always restores forests','It removes all energy use'],answer:0,explanation:'Roads and tracks require space and can clear vegetation or modify landforms.'},
+      {topic:'Transport',type:'truefalse',prompt:'Burning fuel for transport can release air pollutants that create respiratory health risks.',answer:true,explanation:'Fuel combustion releases harmful air pollutants, which can cause respiratory problems and other health risks.'},
+      {topic:'Transport',type:'mcq',prompt:'What is road pricing designed to do?',options:['Make driving on certain roads at certain times costlier and reduce demand','Give every driver a free car','Increase congestion everywhere','Remove public transport'],answer:0,explanation:'Road pricing charges a premium during specified times, encouraging lower demand for driving.'},
+      {topic:'Transport',type:'mcq',prompt:'What does a vehicle quota system do?',options:['Limits the number of cars sold each year','Builds unlimited new cars','Removes all licence requirements','Only improves bus routes'],answer:0,explanation:'A vehicle quota system limits annual car sales, increasing the cost of ownership and reducing demand.'},
+      {topic:'Transport',type:'short',prompt:'What term describes slow-moving traffic when there are more vehicles than a road can handle?',answers:['traffic congestion','congestion'],displayAnswer:'Traffic congestion',explanation:'Traffic congestion occurs when there are more vehicles than a road can handle, resulting in slow-moving traffic.'}
+    );
+
+    let quiz = [], current = 0, score = 0, answered = false, selectedTopic = 'Mixed';
+    const $ = id => document.getElementById(id);
+    const shuffle = array => [...array].sort(() => Math.random() - 0.5);
+    const typeLabel = type => ({mcq:'Multiple choice', truefalse:'True or false', short:'Short answer'}[type]);
+
+    function startQuiz() {
+      selectedTopic = $('topic-select').value;
+      const availableQuestions = selectedTopic === 'Mixed' ? questionBank : questionBank.filter(q => q.topic === selectedTopic);
+      quiz = shuffle(availableQuestions).slice(0,10); current = 0; score = 0; answered = false;
+      $('quiz-view').classList.remove('hidden'); $('finish-view').classList.add('hidden');
+      $('score').textContent = '0 / 0'; renderQuestion();
+    }
+    function renderQuestion() {
+      const q = quiz[current]; answered = false;
+      $('progress-label').textContent = `Question ${current + 1} of ${quiz.length}`;
+      $('percent').textContent = `${Math.round(((current + 1) / quiz.length) * 100)}%`;
+      $('progress-bar').style.width = `${((current + 1) / quiz.length) * 100}%`;
+      $('question-type').textContent = `${q.topic} · ${typeLabel(q.type)}`; $('question-text').textContent = q.prompt;
+      $('feedback').className = 'feedback'; $('feedback').textContent = '';
+      $('submit-btn').classList.remove('hidden'); $('submit-btn').disabled = q.type === 'short' ? false : true;
+      $('next-btn').classList.add('hidden'); $('answer-area').innerHTML = '';
+      if (q.type === 'short') {
+        $('answer-area').innerHTML = '<input class="answer-input" id="short-answer" type="text" autocomplete="off" placeholder="Type your answer…" aria-label="Your answer">';
+        $('short-answer').addEventListener('input', e => $('submit-btn').disabled = !e.target.value.trim());
+        $('short-answer').addEventListener('keydown', e => { if (e.key === 'Enter' && !$('submit-btn').disabled) checkAnswer(); });
+      } else {
+        const values = q.type === 'truefalse' ? ['True','False'] : q.options;
+        $('answer-area').innerHTML = `<div class="choices">${values.map((value, i) => `<label class="choice"><input type="radio" name="answer" value="${i}"><span>${value}</span></label>`).join('')}</div>`;
+        document.querySelectorAll('input[name="answer"]').forEach(input => input.addEventListener('change', () => {
+          $('submit-btn').disabled = false; document.querySelectorAll('.choice').forEach(c => c.classList.remove('selected')); input.closest('.choice').classList.add('selected');
+        }));
+      }
+    }
+    function normalize(value) { return value.toLowerCase().trim().replace(/[.,!?]/g,'').replace(/\s+/g,' '); }
+    function checkAnswer() {
+      if (answered) return; const q = quiz[current]; let correct = false, given = '';
+      if (q.type === 'short') { given = $('short-answer').value; correct = q.answers.some(a => normalize(a) === normalize(given)); }
+      else { const selected = document.querySelector('input[name="answer"]:checked'); if (!selected) return; correct = q.type === 'truefalse' ? ((Number(selected.value) === 0) === q.answer) : Number(selected.value) === q.answer; given = selected.value; }
+      answered = true; if (correct) score++;
+      $('score').textContent = `${score} / ${current + 1}`;
+      $('answer-area').querySelectorAll('input').forEach(input => input.disabled = true);
+      document.querySelectorAll('.choice').forEach(c => c.classList.add('disabled'));
+      const feedback = $('feedback'); feedback.className = `feedback show ${correct ? 'correct' : 'wrong'}`;
+      const answerText = q.type === 'short' ? q.displayAnswer : q.type === 'truefalse' ? (q.answer ? 'True' : 'False') : q.options[q.answer];
+      feedback.innerHTML = `<strong>${correct ? 'Correct!' : 'Not quite.'}</strong>${q.explanation}${correct ? '' : `<br><br><strong>Correct answer: ${answerText}</strong>`}`;
+      $('submit-btn').classList.add('hidden'); $('next-btn').classList.remove('hidden'); $('next-btn').textContent = current === quiz.length - 1 ? 'See results' : 'Next question';
+    }
+    function nextQuestion() { if (!answered) return; if (current < quiz.length - 1) { current++; renderQuestion(); } else finishQuiz(); }
+    function finishQuiz() { $('quiz-view').classList.add('hidden'); $('finish-view').classList.remove('hidden'); const percent = Math.round(score / quiz.length * 100); $('final-message').textContent = `You scored ${score} out of ${quiz.length} (${percent}%). Generate another set to keep practising and strengthen your population studies knowledge.`; }
+    $('submit-btn').addEventListener('click', checkAnswer); $('next-btn').addEventListener('click', nextQuestion); $('new-set-btn').addEventListener('click', startQuiz); $('topic-select').addEventListener('change', startQuiz); startQuiz();
+  </script>
+</body>
+</html>
